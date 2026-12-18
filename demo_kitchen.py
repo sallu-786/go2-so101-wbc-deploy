@@ -203,6 +203,15 @@ def run_demo(
         kf_path.mkdir(parents=True, exist_ok=True)
     saved_kf: set[str] = set()
 
+    # Smooth top-down follow camera (tracks Go2 + sideways arm closely in one continuous take!)
+    follow_cam = mujoco.MjvCamera()
+    follow_cam.type = mujoco.mjtCamera.mjCAMERA_FREE
+    follow_cam.distance = 1.55
+    follow_cam.elevation = -34.0
+    follow_cam.azimuth = 128.0
+    cam_lookat = np.array([data.qpos[0] + 0.16, data.qpos[1] + 0.14, 0.36], dtype=np.float64)
+    follow_cam.lookat[:] = cam_lookat
+
     max_dur = 31.0
     total_steps = int(max_dur / dt)
     warmup_steps = int(0.8 / dt)
@@ -503,7 +512,15 @@ def run_demo(
             ee_z_cm = (grip_pos + data.xmat[grip_id].reshape(3, 3) @ GRIPPER_TIP_OFFSET)[2] * 100.0
             mug_z_cm = data.xpos[mug_id][2] * 100.0
             tel = f"Go2 Base Z: {base_z_cm:4.1f} cm  |  Arm Tip Z: {ee_z_cm:4.1f} cm  |  Mug Z: {mug_z_cm:4.1f} cm"
-            renderer.update_scene(data, camera="kitchen_side")
+            # Smoothly follow Go2 + sideways arm/mug in one continuous unbroken take
+            target_lookat = np.array([
+                float(data.qpos[0]) + 0.18,
+                float(data.qpos[1]) + 0.14,
+                0.30 + 0.35 * max(0.0, float(data.qpos[2]) - 0.18) + (0.14 if state >= 6 else 0.0),
+            ], dtype=np.float64)
+            cam_lookat = cam_lookat + 0.08 * (target_lookat - cam_lookat)
+            follow_cam.lookat[:] = cam_lookat
+            renderer.update_scene(data, camera=follow_cam)
             frame = overlay_hud(renderer.render(), title, sub, tel)
 
             if ff_proc is not None and ff_proc.stdin is not None:
