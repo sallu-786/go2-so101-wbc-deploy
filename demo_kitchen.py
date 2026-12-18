@@ -503,7 +503,7 @@ def run_demo(
             ee_z_cm = (grip_pos + data.xmat[grip_id].reshape(3, 3) @ GRIPPER_TIP_OFFSET)[2] * 100.0
             mug_z_cm = data.xpos[mug_id][2] * 100.0
             tel = f"Go2 Base Z: {base_z_cm:4.1f} cm  |  Arm Tip Z: {ee_z_cm:4.1f} cm  |  Mug Z: {mug_z_cm:4.1f} cm"
-            renderer.update_scene(data, camera=cam)
+            renderer.update_scene(data, camera="kitchen_side")
             frame = overlay_hud(renderer.render(), title, sub, tel)
 
             if ff_proc is not None and ff_proc.stdin is not None:
