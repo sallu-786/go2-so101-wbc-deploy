@@ -1,4 +1,4 @@
-# Unitree Go2 + Sideways SO-101 — 17-DOF Whole-Body Control (MuJoCo Deployment)
+# Unitree Go2 + SO-101 Whole-Body Control in MuJoCo
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sallu-786/go2-so101-wbc-deploy/blob/main/colab_demo.ipynb)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
