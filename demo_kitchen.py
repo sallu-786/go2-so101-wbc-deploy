@@ -93,34 +93,17 @@ def overlay_hud(img_rgb: np.ndarray, phase_title: str, subtitle: str, telemetry:
     draw = ImageDraw.Draw(im, "RGBA")
     W, H = im.size
 
-    # Try clean DejaVuSans font; fallback to default
     try:
-        f_title = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", int(H * 0.028))
-        f_sub = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", int(H * 0.019))
         f_tel = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", int(H * 0.017))
     except Exception:
-        f_title = f_sub = f_tel = ImageFont.load_default()
+        f_tel = ImageFont.load_default()
 
-    # Top-left clean glass pill
+    # Bottom-left live telemetry bar only (clean unobstructed top viewport)
     pad = int(W * 0.018)
-    box_w = int(W * 0.44)
-    box_h = int(H * 0.105)
-    draw.rounded_rectangle([pad, pad, pad + box_w, pad + box_h], radius=14, fill=(10, 16, 28, 185), outline=(56, 189, 248, 170), width=2)
-    draw.text((pad + 18, pad + 12), phase_title, fill=(248, 250, 252, 255), font=f_title)
-    draw.text((pad + 18, pad + int(H * 0.052)), subtitle, fill=(148, 163, 184, 255), font=f_sub)
-
-    # Bottom-left live telemetry bar
     tb_h = int(H * 0.045)
     tb_w = int(W * 0.54)
     draw.rounded_rectangle([pad, H - pad - tb_h, pad + tb_w, H - pad], radius=10, fill=(10, 16, 28, 185), outline=(148, 163, 184, 90), width=1)
     draw.text((pad + 14, H - pad - tb_h + int(H * 0.011)), telemetry, fill=(52, 211, 153, 255), font=f_tel)
-
-    # Top-right subtle brand pill
-    badge = "Go2 + Sideways SO-101  |  17-DOF RL WBC"
-    bw = int(W * 0.28)
-    bh = int(H * 0.044)
-    draw.rounded_rectangle([W - pad - bw, pad, W - pad, pad + bh], radius=10, fill=(10, 16, 28, 185), outline=(52, 211, 153, 150), width=1)
-    draw.text((W - pad - bw + 14, pad + int(H * 0.011)), badge, fill=(226, 232, 240, 255), font=f_tel)
 
     return np.asarray(im)
 
