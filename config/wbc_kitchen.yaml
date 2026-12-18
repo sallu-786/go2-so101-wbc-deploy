@@ -1,0 +1,41 @@
+# Unitree Go2 + Sideways SO-101 — 17-DOF Whole-Body Control (MuJoCo Deployment Config)
+policy_path: "weights/policy.pt"
+xml_path: "assets/go2_so101/scene_kitchen.xml"
+
+simulation_duration: 600.0
+simulation_dt: 0.002
+control_decimation: 10
+
+kps: [30.0, 30.0, 30.0,
+      30.0, 30.0, 30.0,
+      30.0, 30.0, 30.0,
+      30.0, 30.0, 30.0]
+
+kds: [0.7, 0.7, 0.7,
+      0.7, 0.7, 0.7,
+      0.7, 0.7, 0.7,
+      0.7, 0.7, 0.7]
+
+action_scale: [0.25, 0.25, 0.25,
+               0.25, 0.25, 0.25,
+               0.25, 0.25, 0.25,
+               0.25, 0.25, 0.25,
+               0.20, 0.20, 0.20, 0.15, 0.15]
+
+default_angles: [0.1,  0.8,  -1.5,
+                 -0.1, 0.8,  -1.5,
+                 0.1,  1.0,  -1.5,
+                 -0.1, 1.0,  -1.5,
+                 0.0,  -0.6,  0.6,  0.0,  1.5708]
+
+num_actions: 17
+num_hist: 3
+num_env: 1
+
+base_ang_vel_scale: 0.2
+joint_vel_scale: 0.05
+action_clip: 6.0
+
+gripper_closed_rad: -0.10
+gripper_open_rad: 1.35
+ee_slew_rate_mps: 0.35
